@@ -1,5 +1,7 @@
 # Strong Nash stability under Shapley sharing: a parsimonious classification
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25134905.svg)](https://doi.org/10.5281/zenodo.25134905)
+
 **Yuanhongde Wang** · [Paper (PDF)](paper/main.pdf) · [TeX source](paper/main.tex) · [Formal bijection](lean/Parse.lean#L93) · [Validation](AUDIT.md)
 
 A group can abandon its blocks, reorganize, or enter other groups without consent. Is there a partition that resists all such moves when payoffs are the Shapley values of the current subgames? This is the free-exit, free-entry stability notion in [Derya, IJCAI 2026, Definition 7](https://ijcai.org/proceedings/2026/0060.pdf#page=3). We study the [computational tractability question in §6](https://ijcai.org/proceedings/2026/0060.pdf#page=7).
