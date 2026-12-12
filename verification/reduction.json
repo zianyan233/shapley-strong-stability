@@ -1,0 +1,241 @@
+{
+  "cnf": [
+    {
+      "candidates": 2,
+      "cells": 37,
+      "cnf": [],
+      "n": 8,
+      "stable": 0,
+      "winners": [],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "candidates": 4,
+      "cells": 139,
+      "cnf": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "n": 14,
+      "stable": 0,
+      "winners": [],
+      "x": 0,
+      "y": 1
+    },
+    {
+      "candidates": 1,
+      "cells": 241,
+      "cnf": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "n": 20,
+      "stable": 1,
+      "winners": [
+        []
+      ],
+      "x": 0,
+      "y": 1
+    },
+    {
+      "candidates": 5,
+      "cells": 306,
+      "cnf": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "n": 19,
+      "stable": 1,
+      "winners": [
+        [
+          0
+        ]
+      ],
+      "x": 1,
+      "y": 0
+    },
+    {
+      "candidates": 6,
+      "cells": 338,
+      "cnf": [
+        [
+          1,
+          -1,
+          2
+        ]
+      ],
+      "n": 19,
+      "stable": 0,
+      "winners": [],
+      "x": 1,
+      "y": 1
+    },
+    {
+      "candidates": 6,
+      "cells": 888,
+      "cnf": [
+        [
+          -1,
+          2,
+          2
+        ],
+        [
+          1,
+          -2,
+          -2
+        ]
+      ],
+      "n": 25,
+      "stable": 0,
+      "winners": [],
+      "x": 1,
+      "y": 1
+    },
+    {
+      "candidates": 7,
+      "cells": 952,
+      "cnf": [
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          -2,
+          -2
+        ]
+      ],
+      "n": 25,
+      "stable": 1,
+      "winners": [
+        [
+          0
+        ]
+      ],
+      "x": 1,
+      "y": 1
+    },
+    {
+      "candidates": 18,
+      "cells": 3071,
+      "cnf": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          1,
+          -2,
+          -3
+        ]
+      ],
+      "n": 30,
+      "stable": 1,
+      "winners": [
+        [
+          0,
+          1
+        ]
+      ],
+      "x": 2,
+      "y": 1
+    }
+  ],
+  "truth_table": {
+    "assignment_tests": 8192,
+    "winners": 450
+  },
+  "unrestricted": [
+    {
+      "destination_pairs": 4140,
+      "edges": [],
+      "k": 2,
+      "m": 2,
+      "n": 8,
+      "partitions": 4140,
+      "primary": 0,
+      "shapley_entries": 1024,
+      "stable": 1
+    },
+    {
+      "destination_pairs": 4567,
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "k": 2,
+      "m": 2,
+      "n": 8,
+      "partitions": 4140,
+      "primary": 0,
+      "shapley_entries": 1024,
+      "stable": 0
+    },
+    {
+      "destination_pairs": 42294,
+      "edges": [],
+      "k": 2,
+      "m": 2,
+      "n": 9,
+      "partitions": 21147,
+      "primary": 1,
+      "shapley_entries": 2304,
+      "stable": 2
+    },
+    {
+      "destination_pairs": 1535202,
+      "edges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "k": 2,
+      "m": 3,
+      "n": 11,
+      "partitions": 678570,
+      "primary": 1,
+      "shapley_entries": 11264,
+      "stable": 1
+    },
+    {
+      "destination_pairs": 1719361,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "k": 2,
+      "m": 3,
+      "n": 11,
+      "partitions": 678570,
+      "primary": 1,
+      "shapley_entries": 11264,
+      "stable": 0
+    }
+  ]
+}

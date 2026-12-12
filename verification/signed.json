@@ -1,0 +1,40 @@
+{
+  "disjoint": {
+    "cycles": 2,
+    "explicit_mover_subsets": 12789
+  },
+  "sweep": [
+    {
+      "all_destinations": 6,
+      "explicit_mover_subsets": 18,
+      "in_class": 3,
+      "n": 2,
+      "sign_patterns": 3,
+      "with_cycle": 0
+    },
+    {
+      "all_destinations": 135,
+      "explicit_mover_subsets": 945,
+      "in_class": 27,
+      "n": 3,
+      "sign_patterns": 27,
+      "with_cycle": 3
+    },
+    {
+      "all_destinations": 9210,
+      "explicit_mover_subsets": 138150,
+      "in_class": 614,
+      "n": 4,
+      "sign_patterns": 729,
+      "with_cycle": 144
+    },
+    {
+      "all_destinations": 1657344,
+      "explicit_mover_subsets": 0,
+      "in_class": 31872,
+      "n": 5,
+      "sign_patterns": 59049,
+      "with_cycle": 10440
+    }
+  ]
+}

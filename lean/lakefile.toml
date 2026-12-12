@@ -1,0 +1,13 @@
+name = "shapley_strong_stability"
+version = "1.0.0"
+defaultTargets = ["Hedonic"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Hedonic"
+roots = ["ShapleyValue","Movement","Pairs","Signed","Backups","Tally","Divide","Unpin","Locks","Block","Formula","Certificate","Parse"]
+leanOptions = {warningAsError = true}

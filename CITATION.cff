@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using the formal proof or exact verification code."
+type: software
+title: "Strong Nash stability under Shapley sharing: a parsimonious classification"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license: MIT
+version: "1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "Strong Nash stability under Shapley sharing: a parsimonious classification"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026

@@ -1,0 +1,14 @@
+{
+  "title": "Strong Nash stability under Shapley sharing: a parsimonious classification",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "<p>We resolve the computational tractability question for a compact signed symmetric rank-two representation of Shapley-induced hedonic games: FX-FE strong Nash existence is Σ₂P-complete, verification coNP-complete, and exact counting #·coNP-complete. Explicit coalition-value tables are discussed separately; no claim about other open directions.</p><p>Thirteen Lean 4.33.1 modules and 38 standard-only probes check the exact reduction, including a bijection of assignments and solutions. Complexity translations are justified in the paper; four exact Python checks and cold hostile review passed.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "version": "1.0.0"
+}

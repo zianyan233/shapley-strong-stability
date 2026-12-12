@@ -1,0 +1,52 @@
+ℹ [971/984] Built ShapleyValue (3.7s)
+info: ShapleyValue.lean:124:0: 'Hed.shapley_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [972/984] Built Movement (1.6s)
+info: Movement.lean:138:0: 'Hed.sh_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Movement.lean:139:0: 'Hed.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Movement.lean:140:0: 'Hed.no_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Movement.lean:141:0: 'Hed.no_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [973/984] Built Pairs (1.7s)
+info: Pairs.lean:64:0: 'Hed.PairGame.pair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairs.lean:65:0: 'Hed.PairGame.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [974/984] Built Certificate (2.0s)
+info: Certificate.lean:105:0: 'Hed.PairGame.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate.lean:106:0: 'Hed.PairGame.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate.lean:107:0: 'Hed.PairGame.sign_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [975/984] Built Signed (2.7s)
+info: Signed.lean:165:0: 'Hed.PairGame.bad_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signed.lean:166:0: 'Hed.PairGame.clean_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Signed.lean:167:0: 'Hed.PairGame.clean_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [976/984] Built Backups (2.6s)
+info: Backups.lean:141:0: 'Hed.PairGame.fund_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Backups.lean:142:0: 'Hed.PairGame.key_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [977/984] Built Tally (1.8s)
+info: Tally.lean:125:0: 'Hed.PairGame.key_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tally.lean:126:0: 'Hed.PairGame.funded_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tally.lean:127:0: 'Hed.PairGame.large_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [978/984] Built Divide (1.7s)
+info: Divide.lean:109:0: 'Hed.PairGame.stable_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Divide.lean:110:0: 'Hed.PairGame.isolates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Divide.lean:111:0: 'Hed.PairGame.unmatched_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [979/984] Built Unpin (1.6s)
+info: Unpin.lean:74:0: 'Hed.PairGame.no_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Unpin.lean:75:0: 'Hed.PairGame.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [980/984] Built Locks (1.6s)
+info: Locks.lean:146:0: 'Hed.PairGame.start_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Locks.lean:147:0: 'Hed.PairGame.start_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Locks.lean:148:0: 'Hed.PairGame.start_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [981/984] Built Block (1.5s)
+info: Block.lean:137:0: 'Hed.PairGame.Shift.fund' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Block.lean:138:0: 'Hed.PairGame.Shift.apart_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Block.lean:139:0: 'Hed.PairGame.Shift.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Block.lean:140:0: 'Hed.PairGame.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Block.lean:141:0: 'Hed.PairGame.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [982/984] Built Formula (1.5s)
+info: Formula.lean:170:0: 'Hed.PairGame.SAT.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Formula.lean:171:0: 'Hed.PairGame.SAT.unsat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Formula.lean:172:0: 'Hed.PairGame.SAT.specified_shapley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Formula.lean:173:0: 'Hed.PairGame.SAT.exists_shapley' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [983/984] Built Parse (1.4s)
+info: Parse.lean:103:0: 'Hed.PairGame.normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Parse.lean:104:0: 'Hed.PairGame.unique_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Parse.lean:105:0: 'Hed.PairGame.SAT.correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (984 jobs).

@@ -1,0 +1,79 @@
+[
+  {
+    "m": 2,
+    "x": 0,
+    "games": 4,
+    "partitions": 416,
+    "candidates": 5,
+    "comparisons": 309,
+    "stable": 3,
+    "multiple": 0,
+    "none": 1
+  },
+  {
+    "m": 2,
+    "x": 1,
+    "games": 2,
+    "partitions": 296,
+    "candidates": 4,
+    "comparisons": 592,
+    "stable": 4,
+    "multiple": 2,
+    "none": 0
+  },
+  {
+    "m": 3,
+    "x": 0,
+    "games": 24,
+    "partitions": 9720,
+    "candidates": 38,
+    "comparisons": 6687,
+    "stable": 16,
+    "multiple": 0,
+    "none": 8
+  },
+  {
+    "m": 3,
+    "x": 1,
+    "games": 12,
+    "partitions": 6924,
+    "candidates": 28,
+    "comparisons": 11688,
+    "stable": 20,
+    "multiple": 9,
+    "none": 1
+  },
+  {
+    "m": 4,
+    "x": 0,
+    "games": 256,
+    "partitions": 410896,
+    "candidates": 515,
+    "comparisons": 310184,
+    "stable": 169,
+    "multiple": 0,
+    "none": 87
+  },
+  {
+    "m": 4,
+    "x": 1,
+    "games": 128,
+    "partitions": 292128,
+    "candidates": 368,
+    "comparisons": 476809,
+    "stable": 192,
+    "multiple": 90,
+    "none": 26
+  },
+  {
+    "m": 4,
+    "x": 2,
+    "games": 64,
+    "partitions": 207584,
+    "candidates": 288,
+    "comparisons": 745308,
+    "stable": 224,
+    "multiple": 59,
+    "none": 1
+  }
+]

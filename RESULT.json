@@ -1,0 +1,44 @@
+{
+  "status": "SOLVED",
+  "headline": "Compact signed pairwise Shapley games: FX-FE strong Nash existence is Σ₂ᴾ-complete, verification coNP-complete, and counting #·coNP-complete under parsimonious reductions.",
+  "source": "https://ijcai.org/proceedings/2026/0060.pdf#page=7",
+  "scope": "Computational Tractability, §6, with Definition 7 and compact rank-two inputs. No classification of all representations or conclusions about separate dynamics and constrained-system questions.",
+  "theorems": [
+    "For every 3-CNF, winning primary assignments are in bijection with stable partitions of the constructed game. The construction has 5|X| + 6c + 8 players and at most eight integer weights of quadratic magnitude.",
+    "A checkable signed path certificate implies FX-FE strong stability. Pairwise vertex-disjoint simple cycles with exactly one negative edge suffice for a polynomial construction.",
+    "For explicit worth tables, verification is in P and existence is in NP."
+  ],
+  "lean_version": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_files": [
+    "lean/ShapleyValue.lean",
+    "lean/Movement.lean",
+    "lean/Pairs.lean",
+    "lean/Signed.lean",
+    "lean/Backups.lean",
+    "lean/Tally.lean",
+    "lean/Divide.lean",
+    "lean/Unpin.lean",
+    "lean/Locks.lean",
+    "lean/Block.lean",
+    "lean/Formula.lean",
+    "lean/Certificate.lean",
+    "lean/Parse.lean"
+  ],
+  "formal_scope": "Factorial payoffs on every restriction; exact mover semantics; both directions and the bijection for arbitrary 3-CNF games; general protected-path certificate. Class reductions, bit complexity, graph construction and explicit-table algorithm are proved in the paper.",
+  "axiom_reports": 38,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verify_cmd": "cd lean && lake build Hedonic && lake env python3 -B ../verification/replay.py",
+  "exact_checks": [
+    "verification/reduction.json",
+    "verification/count_audit.json",
+    "verification/signed.json",
+    "verification/core_example.json"
+  ],
+  "audit": "AUDIT.md",
+  "manuscript": "paper/main.pdf"
+}

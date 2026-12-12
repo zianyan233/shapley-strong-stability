@@ -1,0 +1,267 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=23mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,unicode-math,lmodern,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!56!black,citecolor=blue!56!black,urlcolor=blue!56!black]{hyperref}
+\hypersetup{pdftitle={Strong Nash stability under Shapley sharing: a parsimonious classification},pdfauthor={Yuanhongde Wang}}
+\newenvironment{proof}{\par\smallskip\noindent\emph{Proof.}\ }{\hfill\rule{5pt}{5pt}\par\smallskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\sns}{\textsc{Strong}}
+\newcommand{\EX}{\textsc{Exist}}
+\newcommand{\VER}{\textsc{Verify}}
+\newcommand{\Sig}{\Sigma_2^{\mathrm P}}
+\newcommand{\cop}{\mathrm{coNP}}
+\newcommand{\cnt}{\#\!\cdot\!\mathrm{coNP}}
+\newcommand{\sh}{\mathop{\mathrm{Sh}}}
+\newcommand{\nt}{\mathord{\star}}
+\newcommand{\vp}{\varphi}
+\newcommand{\pay}{u}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\title{\bfseries Strong Nash stability under Shapley sharing:\\a parsimonious classification}
+\author{Yuanhongde Wang\\[-1pt]\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 2026 \quad\textbar\quad Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Players compare coalitions by the Shapley value of the corresponding restricted game. Movers may leave, join or regroup without asking permission. We prove that existence of a strongly Nash stable partition is $\Sig$-complete, verification of a given partition is $\cop$-complete, and counting stable partitions is $\cnt$-complete under parsimonious reductions. The results already hold for symmetric pairwise games with signed integer weights of quadratic magnitude and at most eight distinct off-diagonal values. The reduction has one stable partition for each primary assignment with no satisfying extension. A player who can profitably enter a successful blocking coalition prevents it from becoming an alternative stable partition. On the positive side, a polynomial path certificate yields an algorithm for graphs whose simple cycles with exactly one negative edge are pairwise vertex-disjoint. We distinguish compact pairwise inputs from explicit worth tables.
+\end{abstract}
+
+\section{The problem}
+
+Derya~\cite{derya} asks about the computational tractability of stability under Shapley-induced preferences. We address the computational question in \S6, p.~533, for the paper's central notion, free-exit, free-entry (FX-FE) strong Nash stability (Definition~7, p.~529). We specify the representation, since a list of all coalition worths and a matrix of interactions have very different lengths.
+
+For a finite player set $N$, a transferable-utility game assigns a worth $v(S)$ to each $S\subseteq N$, with $v(\varnothing)=0$. Player $i\in S$ receives
+\begin{equation}\label{sh}
+\pay_i(S)=\sh_i(S,v|_S)=
+\sum_{T\subseteq S\smallsetminus\{i\}}
+\frac{|T|!\,(|S|-|T|-1)!}{|S|!}
+\big(v(T\cup\{i\})-v(T)\big).
+\end{equation}
+A partition $P$ gives $i$ the block $P(i)$. Write $i\sim_P j$ when $P(i)=P(j)$. A deviation consists of another partition $Q\ne P$ and a nonempty set $H$ satisfying
+\begin{align}
+i\sim_P j &\iff i\sim_Q j && (i,j\notin H),\label{keep}\\
+\pay_i(P(i)) &< \pay_i(Q(i)) && (i\in H).\label{improve}
+\end{align}
+A partition is \emph{stable} throughout this paper if it has no such deviation. In particular, a receiving player may lose utility. Requiring all members of a destination to gain, or allowing only a single new coalition, would give different tests.
+
+\paragraph{Representation.}
+The input is a symmetric signed integer matrix $w$ with zero diagonal, encoded in binary. Our convention is
+\begin{equation}\label{tu}
+v(S)=\sum_{i,j\in S}w_{ij}=2\sum_{\{i,j\}\subseteq S}w_{ij},
+\qquad \pay_i(S)=\sum_{j\in S}w_{ij}.
+\end{equation}
+Indeed, in a uniform order on $S$, player $i$ contributes $2w_{ij}$ for each predecessor $j$; every other player precedes $i$ with probability $1/2$. This is precisely~\eqref{sh}. Thus an instance is simultaneously a rank-two TU game and a symmetric additively separable hedonic game. The doubling in~\eqref{tu} avoids fractional payoffs.
+
+\begin{theorem}\label{main}
+For~\eqref{tu}, deciding whether a stable partition exists is $\Sig$-complete. Checking a supplied partition is $\cop$-complete. Counting distinct stable partitions is $\cnt$-complete under parsimonious reductions. Hardness holds with $|w_{ij}|=O(|N|^2)$ and at most eight distinct off-diagonal weights, even when the supplied partition in the verification problem has only singletons and pairs.
+\end{theorem}
+
+Here $\cnt$ counts polynomial-length strings passing a coNP predicate, using a fixed length at each input size. It counts partitions without block labels. Each partition has a unique polynomial-size binary representation by its equivalence matrix, canonically zero-padded to a prescribed polynomial length. A violating pair $(Q,H)$ has polynomial length, and~\eqref{tu}--\eqref{improve} can be tested in polynomial time. This gives all three memberships. In fact, verification and existence have the same upper bounds under any representation with polynomial-time exact comparison of subgame payoffs. The lower bounds transfer when the representation can encode our family in polynomial time. They require no hardness of evaluating the Shapley value.
+
+\paragraph{Related work.}
+Karakaya~\cite{karakaya} studies strong Nash stability for hedonic games. Peters and Elkind~\cite{pe} obtain NP-hardness results for strong Nash stability through preference restrictions, and discuss the gap to the second level of the polynomial hierarchy. Their reductions allow players to rank one another asymmetrically. Derya points to Peters' work on dichotomous preferences~\cite{dicho}; those are different from the subgame payoffs here. Peters~\cite{core} proves $\Sig$-completeness for core and strict-core existence even on sparse symmetric additive instances. An instance without a core partition cannot have FX-FE strong stability, but positive instances do not transfer by containment. We use a related idea of private partners that enforce payoff thresholds, but a different obstruction: two gates and a unilateral entrant. Hypergraph hedonic games in Aloisio, Flammini and Vinci~\cite{hyper} include the symmetric additive class and admit the coordinated moves above; their complexity results on prices of anarchy concern different outputs. We make no bounded-degree hardness claim.
+
+\section{A quantified clique test}
+
+Let $\vp(X,Y)$ be a CNF with three literal positions per clause; repetitions are allowed. Call an assignment $s$ to $X$ winning if
+\begin{equation}\label{win}
+                     \forall t\in\{0,1\}^{Y},\quad \neg\vp(s,t).
+\end{equation}
+Deciding whether a winning $s$ exists is the usual true $\exists\forall$-3DNF problem after negating the matrix. For fixed $s$, testing~\eqref{win} is coNP-complete by taking $X$ empty. The counting version counts winning $s$, not pairs $(s,t)$. To see the three hardness statements directly, a coNP predicate on a candidate $s$ fails exactly when a polynomial-time verifier accepts a certificate. Express its acceptance computation by a polynomial-size Boolean circuit, add a variable for each gate, constrain it by its truth table using clauses of size at most three (binary AND, OR and unary NOT suffice), and assert acceptance. Pad shorter clauses by repeating literals. Put the certificate and \emph{all} new variables in $Y$. For fixed $s$, an extension satisfies the CNF exactly when the original predicate fails. No satisfying extension is counted; each accepted outer string is counted once. Taking an existential quantifier over $s$, or counting such strings, gives the claimed source problems from their definitions.
+
+Build a compatibility graph on a set $T$ of $m$ vertices split into $k$ groups:
+\begin{itemize}
+\item for each $x\in X$, two vertices $t_{x,0}$ and $t_{x,1}$, requiring the corresponding value for $x$;
+\item for each clause, three vertices, one per position, requiring the truth of that literal;
+\item two dummy groups of one vertex each, with no requirements.
+\end{itemize}
+Distinct vertices are adjacent exactly when they belong to different groups and their requirements do not conflict. With $c$ clauses, $m=2|X|+3c+2$ and $k=|X|+c+2\ge2$. The extra groups ensure the latter inequality even on empty formulas. In the formalization the compatibility relation also holds on the diagonal; it does not create an adjacency between different members of one group.
+
+\begin{lemma}\label{clique}
+For fixed $s$, a clique of size at least $k$ avoiding all $t_{x,1-s(x)}$ exists if and only if $\vp(s,t)$ holds for some $t$.
+\end{lemma}
+\begin{proof}
+A clique contains at most one vertex per group, so at size $k$ it uses each group exactly once. It therefore enforces $s$ and selects a true literal in every clause under mutually consistent requirements. Set the indicated $Y$ variables accordingly, and choose arbitrary values for the rest. Conversely, use the chosen primary bits, one true position per clause and the two dummies.
+\end{proof}
+
+
+\section{The pairwise game}
+
+We first work with any such clique test: $k\ge 2$, distinct designated pairs with incompatible endpoints, and arbitrary other compatibilities. In particular the gadget does not need to know which clauses gave rise to the graph.
+
+Create gates $a,b$, a key $K_t$ for each $t\in T$, one additional key $K_{\nt}$ (the \emph{spoiler}), a private partner $B_q$ for every key $q\in T\cup\{\nt\}$, and a pin $P_x$ for every $x\in X$. Write
+\[
+ n=2m+|X|+4,\qquad W=2m+2,\qquad R=2W+1,\qquad M=nR+1.
+\]
+Define the outside payoff, or rent, of a key by $r_t=2W-1$ for $t\in T$ and $r_{\nt}=W+1$. The following table specifies all unordered interactions. Only the last row is called forbidden.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lr@{}}
+\hline
+Distinct players & Weight $w_{ij}$ \\
+\hline
+$a,b$ & $1-kW$ \\
+A gate and any key, including $K_{\nt}$ & $W$ \\
+Two real keys whose vertices are adjacent & $0$ \\
+$K_{\nt}$ and any real key & $-2$ \\
+$B_q,K_q$ & $r_q$ \\
+$P_x,K_{t_{x,d}}$ for $d\in\{0,1\}$ & $R$ \\
+All other pairs & $-M$ \\
+\hline
+\end{tabular}
+\end{center}
+For a CNF instance there are $5|X|+6c+8$ players. The matrix requires $O(n^2\log n)$ bits and is constructible in polynomial time. Indeed $k\le m$ for these instances, and $M=O(n^2)$ bounds every absolute weight. The table uses at most eight off-diagonal values: the two possible rents are counted separately.
+
+Call a partition \emph{admissible} if none of its blocks contains a forbidden pair. Call it \emph{funded} if every key receives at least its rent. In any admissible partition a partner is alone or with its own key. A pin is alone or with just one of its two keys: they are mutually incompatible. A block containing either gate consists only of gates and keys.
+
+\begin{lemma}\label{protect}
+Every stable partition is admissible and funded. Every deviation from a nonnegative-payoff admissible partition has an admissible destination.
+\end{lemma}
+\begin{proof}
+A forbidden pair gives both endpoints strictly negative payoffs, since even $n$ maximal positive contributions cannot offset $M$. In a stable partition each may instead choose a singleton. In a deviation from a nonnegative-payoff source neither endpoint could be a mover;~\eqref{keep} therefore forbids bringing them together. For funding at stability, if a key receives less than its rent then its partner is not with it, hence is alone. They can leave to form a pair, strictly benefiting both.
+\end{proof}
+
+\begin{lemma}\label{gate}
+In an admissible funded partition:
+\begin{enumerate}
+\item A key not paired with a pin or partner must sit with both gates. In particular, separated gates are singletons.
+\item If the gates sit together and at least one gate's payoff is nonnegative, their block contains no spoiler and at least $k$ real keys. Those real keys form a clique.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Without a pin or partner a key earns at most $W$ from one gate plus nonpositive contributions from other keys, below either rent. With both gates present a real key sitting with the spoiler earns at most $2W-2<r_t$. Thus the spoiler could be the only key in a gate block containing it. Each gate's payoff with both gates and $h$ keys is $1+(h-k)W$, negative for $h<k$. Since $k\ge2$, a nonnegative gate payoff rules out the spoiler. Admissibility implies pairwise compatibility among the remaining keys.
+\end{proof}
+
+\begin{lemma}\label{entry}
+Every stable partition separates the gates.
+\end{lemma}
+\begin{proof}
+A negative gate payoff would allow a singleton exit, so if the gates sit together, Lemmas~\ref{protect} and~\ref{gate} apply. The spoiler, outside that block, earns at most $W+1$: it cannot be with a pin, and all real keys give it a negative contribution. Entering the gate block unilaterally gives the spoiler
+\[
+                        2W-2h \ \ge\ 2W-2m=W+2
+\]
+where $h\le m$ counts the real keys. This is a strict improvement. No real key need consent.
+\end{proof}
+
+The spoiler solves a specific difficulty with an existence reduction. An attractive coalition can invalidate a proposed stable partition but then itself become part of a stable outcome. Here a large admissible gate coalition can block a proposal, yet cannot survive free entry.
+
+\section{A bijection, not just a decision reduction}
+
+For $s\in\{0,1\}^X$ define $\pi_s$ as follows. Pair $P_x$ with $K_{t_{x,1-s(x)}}$ for every $x$. Pair every unpinned key, including the spoiler, with its private partner. The remaining partners and the two gates stand alone.
+
+\begin{lemma}\label{normal}
+Every stable partition equals $\pi_s$ for a unique $s$.
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{protect}--\ref{entry} the gates are singletons, and every key is with its own partner or a pin. If a pin is alone, each of its eligible keys must be paired with its private partner: no other pin may be with it. Either key and the pin can form a new pair earning $R>r_t$ each. Thus each pin selects exactly one endpoint, determining $s$ uniquely. All remaining blocks are forced.
+\end{proof}
+
+\begin{lemma}\label{directions}
+$\pi_s$ is stable if and only if no clique of size at least $k$ avoids all pinned vertices.
+\end{lemma}
+\begin{proof}
+Given such a clique, the two gates and its keys can form a new stand-alone block. Each gate gains at least one, and each key moves from $2W-1$ to $2W$. All nonmovers keep their mutual relationships.
+
+Conversely suppose a deviation $(Q,H)$ exists from $\pi_s$. The source is admissible with nonnegative payoffs, so $Q$ is admissible. In any admissible block a pin earns at most $R$ and a key earns at most $\max\{R,r_q,2W\}=R$. Thus each pin and its pinned key already attain their maxima and must both be nonmovers. They stay together by~\eqref{keep}, so even a new unpinned key cannot enter their pair.
+
+Every other key starts with a private partner. That partner is at its maximum and cannot move. If the key were to get less than rent, it too would be a nonmover and could not separate from the partner. Hence $Q$ is funded. If the gates come together, at least one must move by~\eqref{keep}, since they were separated; its payoff is positive. Lemma~\ref{gate} now gives a clique avoiding all pinned vertices. If the gates stay apart, every unpinned key must stay with its own partner. The unused partners must remain alone since their keys are pinned, so $Q=\pi_s$, a contradiction. This argument allows arbitrary simultaneous changes of blocks.
+\end{proof}
+
+\noindent\emph{Proof of Theorem~\ref{main}.}
+Lemmas~\ref{clique}, \ref{normal} and~\ref{directions} give a bijection between the winning assignments~\eqref{win} and all stable partitions. This proves existence and counting hardness. Prescribing $\pi_s$ tests~\eqref{win} for a fixed assignment, giving verification hardness. The memberships were proved in Section~1.\hfill\rule{5pt}{5pt}
+
+\paragraph{A boundary case.}
+Take two adjacent real vertices, $k=2$, and no pins. Then $W=6$, gate-to-gate weight is $-11$, real rent is $11$, and spoiler rent is $7$. Both gates and both real keys can leave to earn respectively $1$ and $12$. The spoiler can enter for $8$, making both real keys prefer their partners. In fact, the partition just before the spoiler enters is core stable. Any strictly blocking group must be admissible by the forbidden-pair bound. In admissible blocks the real keys already receive their maximum, so neither they nor their partners can take part in a strictly improving stand-alone coalition. The spoiler with its partner is optimal for the partner; the spoiler with one gate would earn only $6$, and with both gates it would leave the gates worse off. Yet no strongly stable partition exists. Removing the one compatibility edge instead gives exactly one stable partition. The two outcomes have the same eight-player ground set.
+
+\paragraph{Monotone worths.}
+If monotonicity of the TU function is desired, one may add $C|S|$ to~\eqref{tu}, with $C>2n\max_{i,j}|w_{ij}|$. Every marginal worth is then positive, and every restricted Shapley payment increases by exactly $C$. This variant has singleton terms in addition to pair terms; it does not remove signed interactions.
+
+
+\section{A path certificate and a tractable signed class}
+
+For any symmetric input~\eqref{tu}, call a positive edge satisfied when its endpoints share a block, and a negative edge satisfied when they are separated. Zero weights impose no constraint. At partition $P$ put
+\[
+ d_{ij}(P)=\max(w_{ij},0)-{\bf 1}_{i\sim_P j}w_{ij},\qquad
+ L_i(P)=\sum_j d_{ij}(P).
+\]
+Thus $L_i$ is the gap between the sum of $i$'s positive weights and its actual payoff. An edge contributes zero or its absolute weight. A satisfied nonzero edge $ij$ is \emph{protected} if
+\[
+                |w_{ij}|\ \ge\ \max\{L_i(P),L_j(P)\}.
+\]
+Let $A(i)$ be the connected component of $i$ in the protected positive graph, including $i$ even when it is isolated.
+
+\begin{theorem}\label{cert}
+The following polynomially checkable condition suffices for stability: for every unsatisfied edge $ij$, either $A(i)=A(j)$ or a protected negative edge joins $A(i)$ and $A(j)$.
+\end{theorem}
+\begin{proof}
+Any edge that changes its same-block relation has at least one moving endpoint by~\eqref{keep}. Making a protected edge unsatisfied would give that mover a new loss at least as large as its old total loss, contrary to~\eqref{improve}. Hence all protected positive components must remain intact, and every pair of such components separated by a protected negative edge must remain separated. The certificate therefore fixes the relation of every unsatisfied pair as well. No agent can decrease its total loss.
+\end{proof}
+
+\begin{corollary}\label{class}
+On signed graphs in which all simple cycles with exactly one negative edge are pairwise vertex-disjoint, a stable partition exists and can be found in polynomial time. This class includes every signed graph whose nonzero support has maximum degree two.
+\end{corollary}
+\begin{proof}
+For each negative edge $ij$, look for a positive path from $i$ to $j$. When one exists, it must be unique: two distinct simple paths would give two cycles sharing $ij$. This also gives a recognition algorithm. Find a simple path, check that deleting each of its edges in turn disconnects its endpoints in the positive graph, and check pairwise vertex-disjointness among the paths found for distinct negative edges. These tests are necessary and sufficient since each cycle in question is exactly one such path closed by its negative edge.
+
+Mark one minimum-absolute-weight edge on each cycle, breaking ties arbitrarily. Omit the marked positive edges and form the partition into the remaining positive connected components. A marked negative edge is unsatisfied because its positive path remains intact. If a positive edge was marked instead, the negative closing edge is satisfied: its unique positive path has been broken. The endpoints of the marked positive edge are then separated, since otherwise the whole original path could be reconnected. All other unmarked positive edges are satisfied, and negative edges without an original positive path remain separated.
+
+Consequently exactly the marked edges are unsatisfied. By vertex-disjointness each vertex loses at most the marked weight on its own cycle. Every other cycle edge is therefore protected. The remainder of a marked edge's cycle gives either a protected positive path, or two protected positive paths and one protected negative edge. This proves the certificate of Theorem~\ref{cert}.
+\end{proof}
+
+For example, a cycle of arbitrarily large length with one negative edge and unequal magnitudes may force a positive edge to be broken by this algorithm. A solution need not put every connected positive component in one block. This is a construction on a subclass, not a claim that every stable partition admits the certificate.
+
+\section{Encoding and stability distinctions}
+
+\paragraph{Explicit input.}
+For comparison, with all $2^n$ rational worths supplied explicitly, \emph{verification} is polynomial in that table's length. Evaluate the subgame payoffs via~\eqref{sh}; there are at most $n3^n$ summands, and exact rational arithmetic has polynomial bit length in the table size. Fix a proposed partition $P$ with $\ell$ blocks. For a potential destination block $S$, put
+\[
+   B_S=\{i\in S:\pay_i(S)\le\pay_i(P(i))\}.
+\]
+Any fixed destination partition admits a deviation precisely when some player gains and the restriction of the original equivalence relation to all non-improvers is unchanged. Indeed, every non-improver must be stationary, and conversely we can designate \emph{all} strict improvers as movers.
+
+Reject a candidate block $S$ if its nonempty $B_S$ meets two original blocks. Otherwise give $S$ the label of the original block containing $B_S$, or no label when $B_S$ is empty. A deviating partition is exactly a partition into surviving blocks using each nonempty label at most once and with at least one strict improver. The single-label condition prevents merging two classes of nonmovers and the no-reuse condition prevents splitting one. A dynamic program records the players already covered, the labels used and a bit recording improvement. Append any disjoint surviving block whose label is unused. There are at most $2^{n+\ell+1}$ states and $O(3^n2^\ell)$ state--block trials up to a constant factor, polynomial in the explicit input size. Consequently existence is in NP for tables. Our compact-input lower bounds do not assert hardness at that scale.
+
+\paragraph{Other stability tests.}
+In the pairwise class, unilateral Nash stability always exists: a player's gain from moving alone equals the increase in the sum of weights of unordered within-block pairs. A maximizing partition is therefore Nash stable. Core existence in the same compact symmetric class is covered by Peters~\cite{core}. Even a partition with no profitable stand-alone group deviation may admit an entry into an existing block. The distinction is operational in Lemma~\ref{entry}. We do not impose a consent condition, restrict the agent network, or claim a convergence theorem.
+
+\section{Formal and finite checks}
+
+The Lean development uses finite sets and partitions as equivalence relations. It proves the closed factorial Shapley identity on every restriction and compares the resulting rational values by cross multiplication. The declarations
+\[
+\begin{gathered}
+\code{Hed.PairGame.SAT.specified\_shapley},\quad
+\code{Hed.PairGame.SAT.exists\_shapley},\\
+\code{Hed.PairGame.SAT.correspondence}
+\end{gathered}
+\]
+establish the prescribed-partition equivalence, the existential equivalence and the assignment--partition bijection for the CNF game. In the signed setting, \code{Hed.PairGame.sign\_certificate} gives Theorem~\ref{cert} for arbitrary symmetric integer weights. The standard complexity-class translations, encoding sizes, cycle recognition and explicit-table algorithm are mathematical arguments in the paper, not machine proofs of time complexity.
+
+\clearpage
+\paragraph{Exact checks.} The independent scripts use two different partition encodings. The reduction tests enumerate all source partitions on five instances with 8 to 11 players, including both signs of the existence question. They compute all 26,880 restricted Shapley entries directly via~\eqref{sh}. Profitable singleton or pair exits reject some sources immediately; all remaining sources are tested against arbitrary destination partitions until a deviation is found or the enumeration is exhausted. A second exact solver, based on the block-label test above, also checks eight CNF games of up to 30 players. An independent implementation uses different player indices and restricted-growth partition enumeration to compare the full sets of stable partitions and predictions for every graph on $2\le m\le4$ compatible with the designated pairs, for every number of disjoint pairs and every $2\le k\le m+1$. Of these 490 tests, 160 have multiple stable partitions. It is essential to compare identities as well as counts. A direct rational check also verifies the eight-player core separation above.
+
+The signed-class test checks every support-sign pattern on two through five vertices, with deterministic integer magnitudes, and all destination partitions on instances in Corollary~\ref{class}. Finite checks are regression tests, not a replacement for the unbounded proofs.
+
+\begin{thebibliography}{9}
+\bibitem{hyper} A. Aloisio, M. Flammini and C. Vinci.
+\href{https://cdn.aaai.org/ojs/5542/5542-13-8767-1-10-20200512.pdf}{The impact of selfishness in hypergraph hedonic games}.
+\emph{AAAI}, 2020.
+\bibitem{derya} Ayşe Mutlu Derya.
+\href{https://doi.org/10.24963/ijcai.2026/60}{Fairness and stability in allocation-induced hedonic games}.
+\emph{IJCAI}, pp.~527--535, 2026.
+\bibitem{karakaya} M. Karakaya.
+\href{https://doi.org/10.1016/j.mathsocsci.2011.03.004}{Hedonic coalition formation games: A new stability notion}.
+\emph{Mathematical Social Sciences} 61(3), 157--165, 2011.
+\bibitem{dicho} D. Peters.
+\href{https://cdn.aaai.org/ojs/10047/10047-13-13575-1-2-20201228.pdf}{Complexity of hedonic games with dichotomous preferences}.
+\emph{AAAI}, 2016.
+\bibitem{core} D. Peters.
+\href{https://arxiv.org/abs/1509.02333}{Precise complexity of the core in dichotomous and additive hedonic games}.
+\emph{ADT}, 2017.
+\bibitem{pe} D. Peters and E. Elkind.
+\href{https://ijcai.org/proceedings/2015/93}{Simple causes of complexity in hedonic games}.
+\emph{IJCAI}, 2015.
+\end{thebibliography}
+\end{document}
